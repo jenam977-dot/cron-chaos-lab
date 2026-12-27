@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cron-chaos-lab"
+version = "0.1.0"
+description = "Simulate a year of cron fires before production does: DST skips/doubles, self-overlap, thundering herds, impossible dates. Deterministic, offline, no scheduler touched."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Manas Jena" }]
+keywords = ["cron", "dst", "timezone", "scheduler", "ci", "cli"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+cron-chaos = "cron_chaos_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jenam977-dot/cron-chaos-lab"
+
+[tool.setuptools.packages.find]
+where = ["src"]

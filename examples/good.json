@@ -1,0 +1,5 @@
+{"jobs": [
+  {"name": "billing", "schedule": "17 4 * * *", "timezone": "America/New_York", "critical": true, "idempotent": true, "lock": true, "duration_min": 20},
+  {"name": "cleanup", "schedule": "43 3 * * 0", "timezone": "Europe/Berlin", "duration_min": 30, "lock": true},
+  {"name": "metrics", "schedule": "7,22,37,52 * * * *", "timezone": "UTC", "duration_min": 2, "lock": true}
+]}
