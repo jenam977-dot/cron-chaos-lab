@@ -70,8 +70,27 @@ expressions (seconds dropped). Day matching uses real Vixie OR semantics.
 
 ## Example
 
-`examples/bad.json` → **BLOCK**: billing doubles on 2026-11-01, reconcile
-is skipped on 2026-03-08, a "monthly" report fires 7 times a year, three
+Sample output (`cron-chaos scan examples/bad.json`, trimmed):
+
+```text
+Cron Chaos Lab — BLOCK  score 0/100 (F)
+Simulated 370 days from 2026-12-27: 8 job(s), 108480 fires, herd peak 6 same-minute, peak concurrency 8
+
+  billing                  30 1 * * *       America/New_York   fires=370     gap=1380.0m dst_skip=0 dst_double=1 suggest=:13
+  reconcile                30 2 * * *       America/New_York   fires=370     gap=1440.0m dst_skip=1 dst_double=0 suggest=:53
+  monthly-report           0 0 31 * *       UTC                fires=8       gap=44640.0m dst_skip=0 dst_double=0 suggest=:26
+  monday-or-first          0 0 1 * 1        UTC                fires=62      gap=1440.0m dst_skip=0 dst_double=0 suggest=:28
+  backup-a                 0 0 * * *        UTC                fires=370     gap=1440.0m dst_skip=0 dst_double=0 suggest=:46
+  backup-b                 0 0 * * *        UTC                fires=370     gap=1440.0m dst_skip=0 dst_double=0 suggest=:14
+  backup-c                 0 0 * * *        UTC                fires=370     gap=1440.0m dst_skip=0 dst_double=0 suggest=:27
+  poller                   */5 * * * *      UTC                fires=106560
+
+...
+```
+
+`examples/bad.json` → **BLOCK** (370 days from 2026-12-27): billing doubles
+on 2027-11-07, reconcile is skipped on 2027-03-14, a "monthly" report
+fires 8 times in the window, three
 backups plus two more jobs herd at midnight, and a 12-minute poller on a
 5-minute schedule runs 3 copies deep.
 
@@ -87,3 +106,17 @@ backups plus two more jobs herd at midnight, and a 12-minute poller on a
 - Stored events are capped per job for herd analysis (counts stay exact).
 
 MIT © Manas Jena. Built with AI assistance; check the code yourself.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
