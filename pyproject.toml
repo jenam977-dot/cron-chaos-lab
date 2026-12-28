@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cron-chaos-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Simulate a year of cron fires before production does: DST skips/doubles, self-overlap, thundering herds, impossible dates. Deterministic, offline, no scheduler touched."
 readme = "README.md"
 requires-python = ">=3.10"
